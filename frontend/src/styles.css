@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #0b1019;
+  --color-sidebar: #0e1520;
+  --color-surface: #111a28;
+  --color-line: #243244;
+  --color-muted: #9eafc3;
+  --color-accent: #86d4ef;
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  body { @apply bg-canvas font-sans text-slate-100 antialiased; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  main:focus { outline: none; }
+}
+
+@layer components {
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2;
+  }
+
+  .nav-link {
+    @apply flex min-h-11 items-center gap-2.5 rounded-lg border border-transparent px-3 text-sm font-medium text-muted hover:bg-surface hover:text-slate-100;
+  }
+
+  .nav-link[aria-current='page'] {
+    @apply border-accent/20 bg-accent/10 text-accent;
+  }
+
+  .hero {
+    @apply relative isolate flex min-h-68 items-center overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-10 lg:min-h-80 lg:p-12;
+  }
+
+  .radar {
+    @apply pointer-events-none absolute -right-24 bottom-[-55%] -z-10 aspect-square w-105 opacity-30 sm:-right-12 sm:bottom-[-32%] md:opacity-45 lg:right-4;
+    background: repeating-radial-gradient(circle, transparent 0 34px, #86d4ef35 35px 36px, transparent 37px 56px);
+  }
+
+  .radar::before, .radar::after {
+    content: '';
+    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent/25;
+  }
+
+  .radar::before { width: 100%; height: 1px; }
+  .radar::after { width: 1px; height: 100%; }
+  .radar span, .radar i { @apply absolute size-2 rounded-full bg-accent; }
+  .radar span:nth-child(1) { top: 27%; left: 65%; }
+  .radar span:nth-child(2) { top: 42%; left: 23%; }
+  .radar span:nth-child(3) { top: 64%; left: 68%; }
+  .radar i { @apply top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ring-8 ring-accent/10; }
+
+  .panel { @apply rounded-xl border border-line bg-surface p-5 sm:p-6; }
+
+  .action {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-lg border border-line px-3 text-sm font-medium text-slate-200 hover:border-accent/50 hover:bg-accent/5 disabled:cursor-wait disabled:opacity-60;
+  }
+
+  .action[aria-pressed='true'] { @apply border-accent/40 bg-accent/10 text-accent; }
+
+  .auth-label { @apply grid gap-1.5 text-sm font-medium text-slate-200; }
+  .auth-label input { @apply min-h-11 min-w-0 rounded-lg border border-line bg-canvas px-3 text-base text-slate-100; }
+
+  .report-back { @apply inline-flex items-center gap-2 rounded text-sm font-medium text-accent hover:underline; }
+
+  .report-entry {
+    @apply flex items-start gap-3 rounded-xl border border-line bg-surface p-5 hover:border-accent/40;
+  }
+
+  .report-primary {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-canvas hover:bg-sky-200 disabled:cursor-wait disabled:opacity-60;
+  }
+
+  .report-field { @apply grid min-w-0 gap-1.5 text-sm font-medium text-slate-200; }
+
+  .report-field input, .report-field textarea, .report-field select {
+    @apply min-h-11 w-full min-w-0 rounded-lg border border-line bg-canvas px-3 text-base text-slate-100 placeholder:text-muted/75 disabled:opacity-60;
+  }
+
+  .report-field textarea { @apply resize-y py-2; }
+  .report-field input[readonly] { @apply bg-sidebar text-muted; }
+  .report-badge { @apply rounded-full px-2.5 py-1; }
+}

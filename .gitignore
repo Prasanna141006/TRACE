@@ -1,0 +1,46 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.npm-cache/
+dist/
+*.tsbuildinfo
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+.firebase/
+firebase-export-*/
+playwright-report/
+test-results/
+*.pem
+*.key
+*service-account*.json
+*firebase-adminsdk*.json
+credentials.json
+application_default_credentials.json
+.DS_Store
+Thumbs.db
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+dist/
+
+# Local development
+.idea/
+.vscode/
